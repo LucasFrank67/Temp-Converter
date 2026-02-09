@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temp Converter</title>
+</head>
+<body>
+    <header>
+        <h1 style="text-align:center;">Temperature Converter</h1>
+    </header>
+    <main>
+        <h3 style="margin-left: -220px; margin-top: 100px; text-align: center;">Temp needed to convert:</h3>
+        <input type="number" id="tempFirst" name="Temperature" style="margin-left:980px; position:relative; top:-40px;" />
+        <p id="convertTempView" style="margin-left:745px; position:relative; top:-30px;">Converted Temp: </p>
+        <form>
+            <fieldset style="width: 400px; margin:auto; border-radius:20px;">
+                <legend style="font-weight:bold; text-align:center;" required>Input Unit</legend>
+
+                <div>
+                    <input type="radio" id="fahrenheitOne" name="tempIn" value="fahrenheit">
+                    <label for="fahrenheitOne">Fahrenheit</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="celsiusOne" name="tempIn" value="celsius">
+                    <label for="celsiusOne">Celsius</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="kelvinOne" name="tempIn" value="kelvin">
+                    <label for="kelvinOne">Kelvin</label>
+                </div>
+            </fieldset>
+            <fieldset style="width: 400px; margin:auto; border-radius:20px;">
+                <legend style="font-weight:bold; text-align:center;" required>Output Unit</legend>
+
+                <div>
+                    <input type="radio" id="fahrenheitTwo" name="tempOut" value="fahrenheit2">
+                    <label for="fahrenheitTwo">Fahrenheit</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="celsiusTwo" name="tempOut" value="celsius2">
+                    <label for="celsiusTwo">Celsius</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="kelvinTwo" name="tempOut" value="kelvin2">
+                    <label for="kelvinTwo">Kelvin</label>
+                </div>
+            </fieldset>
+            <button type="button" id="convertButton" style="margin-left:920px; margin-top:20px;" onclick="inputOnly(); unitChecked(); unitChecked2(); convertTemp();">Convert</button>
+        </form>
+
+        <script>
+            function inputOnly() {
+                var tempInput = document.getElementById("tempFirst").value
+                if (tempInput == "") {
+                    alert("Please enter a valid temperature value.")
+                    return false;
+                }
+                return true;
+            }
+            function unitChecked() {
+                var inputUnitSelect = document.querySelector("input[name='tempIn']:checked")
+                if (!inputUnitSelect) {
+                    alert("Please select an input unit.")
+                    return false;
+                }
+                return true;
+            }
+            function unitChecked2() {
+                var outputUnitSelect = document.querySelector("input[name='tempOut']:checked")
+                if (!outputUnitSelect) {
+                    alert("Please select an output unit.")
+                    return false;
+                }
+                return true;
+            }
+            function convertTemp() {
+                if (inputOnly() && unitChecked() && unitChecked2() == true) {
+                    var result = fahrenheitConvert();
+                    if (result !== undefined) {
+                        document.getElementById("convertTempView").innerHTML =
+                            "Converted Temp: " + result.toFixed(2) + "&deg;";
+                    }
+                }
+            }
+            function fahrenheitConvert() {
+                var tempValue = Number(document.getElementById("tempFirst").value);
+                if (document.getElementById("fahrenheitOne").checked && document.getElementById("celsiusTwo").checked) {
+                    var result = (tempValue - 32) * (5/9);
+                    return result;
+                }
+                else if (document.getElementById("fahrenheitOne").checked && document.getElementById("kelvinTwo").checked) {
+                    var result2 = ((tempValue - 32) * (5/9)) + 273.15;
+                    return result2;
+                }
+                else if (document.getElementById("fahrenheitOne").checked && document.getElementById("fahrenheitTwo").checked) {
+                    alert("You cannot choose the same input and output value.")
+                }
+                else {
+                    if (document.getElementById("celsiusOne").checked && document.getElementById("fahrenheitTwo").checked) {
+                        var result3 = (tempValue * (9 / 5)) + 32;
+                        return result3;
+                    }
+                    else if (document.getElementById("celsiusOne").checked && document.getElementById("kelvinTwo").checked) {
+                        var result4 = tempValue + 273.15;
+                        return result4;
+                    }
+                    else if (document.getElementById("celsiusOne").checked && document.getElementById("celsiusTwo").checked) {
+                        alert("You cannot choose the same input and output value.")
+                    }
+                    else {
+                        if (document.getElementById("kelvinOne").checked && document.getElementById("celsiusTwo").checked) {
+                            var result5 = tempValue - 273.15;
+                            return result5;
+                        }
+                         else if (document.getElementById("kelvinOne").checked && document.getElementById("fahrenheitTwo").checked) {
+                            var result6 = ((tempValue - 273.15) * (9/5)) + 32;
+                            return result6;
+                        }
+                         else if (document.getElementById("kelvinOne").checked && document.getElementById("kelvinTwo").checked) {
+                            alert("You cannot choose the same input and output value.")
+                        }
+                    }
+                }
+            }
+        </script>
+    </main>
+</body>
+</html>
